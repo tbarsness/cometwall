@@ -7,6 +7,7 @@ enum Layout: String { case wall, sidebar }
 struct CometWallApp: App {
     @StateObject private var store = PaneStore()
     @AppStorage("layout") private var layout: Layout = .wall
+    @AppStorage(TypeClipboard.defaultsKey) private var typeClipboard = TypeClipboard.defaultValue
 
     var body: some Scene {
         WindowGroup {
@@ -24,6 +25,8 @@ struct CometWallApp: App {
                 Button("Reload Pane List") { store.reload() }
                     .keyboardShortcut("r", modifiers: [.command, .shift])
                 Button("Unlock Saved Logins") { store.unlockSavedLogins() }
+                Divider()
+                Toggle("Type Clipboard on ⌘V", isOn: $typeClipboard)
             }
         }
     }
@@ -164,6 +167,8 @@ struct Tile: View {
                 .background(.yellow.opacity(0.25))
             }
             WebPane(webView: store.webView(for: pane))
+                // An overlay, so showing the banner never resizes the KVM view.
+                .overlay(alignment: .top) { TypingBanner(typist: store.typist, pane: pane.name) }
                 .overlay {
                     if let error = store.errors[pane.name] {
                         VStack(spacing: 8) {
@@ -185,6 +190,36 @@ struct Tile: View {
         }
         .clipShape(RoundedRectangle(cornerRadius: expanded ? 0 : 8))
         .overlay(RoundedRectangle(cornerRadius: expanded ? 0 : 8).stroke(.separator))
+    }
+}
+
+struct TypingBanner: View {
+    @ObservedObject var typist: Typist
+    let pane: String
+
+    var body: some View {
+        if let p = typist.progress, p.pane == pane {
+            HStack {
+                Image(systemName: "keyboard")
+                Text(message(p))
+                Spacer()
+            }
+            .font(.callout)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 4)
+            .background(.yellow.opacity(0.85))
+            .allowsHitTesting(false)
+        }
+    }
+
+    private func message(_ p: Typist.Progress) -> String {
+        let skipped = p.skipped == 0 ? "" : " \(p.skipped.formatted()) character\(p.skipped == 1 ? "" : "s") skipped."
+        switch p.state {
+        case .typing: return "Typing \(p.sent.formatted()) of \(p.total.formatted()). Esc to stop."
+        case .finished: return "Typed." + skipped
+        case .stopped: return "Stopped after \(p.sent.formatted()) of \(p.total.formatted())."
+        case .modifierHeld: return "Release ⌘ to type. Nothing was typed."
+        }
     }
 }
 

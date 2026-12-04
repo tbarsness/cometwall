@@ -23,3 +23,19 @@ targets:
         ENABLE_HARDENED_RUNTIME: YES
         CODE_SIGN_IDENTITY: "-"
         CODE_SIGN_ENTITLEMENTS: CometWall/CometWall.entitlements
+    scheme:
+      testTargets: [CometWallTests]
+  # Host-less: compiles the pure typing sources directly instead of loading
+  # into the hardened-runtime, ad-hoc-signed app.
+  CometWallTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: CometWallTests
+      - path: CometWall/Typing
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.timbarsness.cometwall.tests
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_IDENTITY: "-"

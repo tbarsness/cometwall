@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import WebKit
 import os
@@ -31,10 +32,12 @@ final class PaneStore: ObservableObject {
     /// Panes where auto-login gave up after repeated failures, until retried.
     @Published private(set) var loginFailed: Set<String> = []
     let credentials = Credentials()
+    let typist = Typist(modifiersHeld: TypeClipboard.modifiersHeld)
     private var loginAttempts: [String: [Date]] = [:]
     private lazy var loginHandler = WeakMessageHandler(self)
     private var views: [String: WKWebView] = [:]
     private var timers: [String: Timer] = [:]
+    private var escMonitor: Any?
     private let uiDelegate = PopupDelegate()
     private lazy var navDelegate = TrustDelegate { [weak self] view, error in
         guard let self, let name = self.views.first(where: { $0.value === view })?.key else { return }
@@ -48,7 +51,17 @@ final class PaneStore: ObservableObject {
         return dir.appendingPathComponent("panes.json")
     }
 
-    init() { reload() }
+    init() {
+        reload()
+        // Esc stops a typing run. Swallowing it also keeps it from collapsing an
+        // expanded pane; with no run active, Esc passes through as before.
+        // Typed keys are handed straight to the web view, so they never pass here.
+        escMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [typist] event in
+            guard event.keyCode == 53, typist.isRunning else { return event }
+            typist.cancel()
+            return nil
+        }
+    }
 
     func reload() {
         let url = Self.configURL
@@ -87,7 +100,9 @@ final class PaneStore: ObservableObject {
         config.applicationNameForUserAgent = "Version/18.0 Safari/605.1.15"
         config.userContentController.addUserScript(AutoLogin.watcher)
         config.userContentController.add(loginHandler, contentWorld: AutoLogin.world, name: AutoLogin.handlerName)
-        let v = WKWebView(frame: .zero, configuration: config)
+        let v = PaneWebView(frame: .zero, configuration: config)
+        v.paneName = pane.name
+        v.typist = typist
         v.uiDelegate = uiDelegate
         v.navigationDelegate = navDelegate
         v.allowsBackForwardNavigationGestures = true

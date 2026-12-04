@@ -8,20 +8,33 @@
 
 /* Begin PBXBuildFile section */
 		1801BA3FCDD944EBC272C47F /* Credentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7888A58FFF749D6D8BBA0083 /* Credentials.swift */; };
+		2729F09D656B180582C3BFA4 /* PaneWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D97DB219A1CDCAF551CEFEFE /* PaneWebView.swift */; };
+		554790915ECFA746592C1ABD /* Typist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68F7C8E2E8E80779FB0A0741 /* Typist.swift */; };
+		66E0CEB7FA0EB87601660BB9 /* TypistTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DF82E9439A4BA25F2866184 /* TypistTests.swift */; };
 		81D09F42D3D0B1F2B94E251A /* CometWallApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC698D1C6BCBD8E2020D344F /* CometWallApp.swift */; };
 		894C35AD2D8C59A3DA87E665 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 99E12BA15F4DFE158B08BEC2 /* Assets.xcassets */; };
+		AB249C8820759417786FA172 /* KeyMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF2CF6B0B70BB05FF62E543D /* KeyMap.swift */; };
+		ACE2CBC904563BC7EA74CDCE /* KeyMapTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12BF3FCE41B65088851DF2D0 /* KeyMapTests.swift */; };
 		BBFEC083D9866DA53F82E028 /* AutoLogin.swift in Sources */ = {isa = PBXBuildFile; fileRef = E246CD74425FEB556B547A57 /* AutoLogin.swift */; };
+		CDB18A98D38D669F9C4ADC0D /* KeyMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF2CF6B0B70BB05FF62E543D /* KeyMap.swift */; };
 		E84849485FCCDA8561972A2F /* Panes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F3627FAA176EBD0CF683CC6 /* Panes.swift */; };
+		F8D16D12051D0C1A6184DDA3 /* Typist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68F7C8E2E8E80779FB0A0741 /* Typist.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		12BF3FCE41B65088851DF2D0 /* KeyMapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyMapTests.swift; sourceTree = "<group>"; };
 		4F3627FAA176EBD0CF683CC6 /* Panes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Panes.swift; sourceTree = "<group>"; };
+		5DF82E9439A4BA25F2866184 /* TypistTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypistTests.swift; sourceTree = "<group>"; };
+		68F7C8E2E8E80779FB0A0741 /* Typist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Typist.swift; sourceTree = "<group>"; };
 		7888A58FFF749D6D8BBA0083 /* Credentials.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Credentials.swift; sourceTree = "<group>"; };
+		833A84A94EBDF5E62D594C3D /* CometWallTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CometWallTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		98E5EC02BF9FEF9B21FC05E8 /* CometWall.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CometWall.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		99E12BA15F4DFE158B08BEC2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AC698D1C6BCBD8E2020D344F /* CometWallApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CometWallApp.swift; sourceTree = "<group>"; };
+		D97DB219A1CDCAF551CEFEFE /* PaneWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaneWebView.swift; sourceTree = "<group>"; };
 		E246CD74425FEB556B547A57 /* AutoLogin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoLogin.swift; sourceTree = "<group>"; };
 		E69467EE57124F7EA5FA83D5 /* CometWall.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CometWall.entitlements; sourceTree = "<group>"; };
+		FF2CF6B0B70BB05FF62E543D /* KeyMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyMap.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -29,8 +42,27 @@
 			isa = PBXGroup;
 			children = (
 				98E5EC02BF9FEF9B21FC05E8 /* CometWall.app */,
+				833A84A94EBDF5E62D594C3D /* CometWallTests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		3FF9E53FFC2E724AAE0250FF /* Typing */ = {
+			isa = PBXGroup;
+			children = (
+				FF2CF6B0B70BB05FF62E543D /* KeyMap.swift */,
+				68F7C8E2E8E80779FB0A0741 /* Typist.swift */,
+			);
+			path = Typing;
+			sourceTree = "<group>";
+		};
+		438E86210AAA72E277F4357D /* CometWallTests */ = {
+			isa = PBXGroup;
+			children = (
+				12BF3FCE41B65088851DF2D0 /* KeyMapTests.swift */,
+				5DF82E9439A4BA25F2866184 /* TypistTests.swift */,
+			);
+			path = CometWallTests;
 			sourceTree = "<group>";
 		};
 		6763593D9B7E7297A27ADD31 /* CometWall */ = {
@@ -42,6 +74,8 @@
 				AC698D1C6BCBD8E2020D344F /* CometWallApp.swift */,
 				7888A58FFF749D6D8BBA0083 /* Credentials.swift */,
 				4F3627FAA176EBD0CF683CC6 /* Panes.swift */,
+				D97DB219A1CDCAF551CEFEFE /* PaneWebView.swift */,
+				3FF9E53FFC2E724AAE0250FF /* Typing */,
 			);
 			path = CometWall;
 			sourceTree = "<group>";
@@ -50,6 +84,7 @@
 			isa = PBXGroup;
 			children = (
 				6763593D9B7E7297A27ADD31 /* CometWall */,
+				438E86210AAA72E277F4357D /* CometWallTests */,
 				143CC85442513C3E77FEC1AE /* Products */,
 			);
 			sourceTree = "<group>";
@@ -57,6 +92,23 @@
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
+		0A06598B7C95E9FAB610EC10 /* CometWallTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FFCFA71BECC5D025BB5DC46D /* Build configuration list for PBXNativeTarget "CometWallTests" */;
+			buildPhases = (
+				36C78DAACAEE84DDFA719322 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = CometWallTests;
+			packageProductDependencies = (
+			);
+			productName = CometWallTests;
+			productReference = 833A84A94EBDF5E62D594C3D /* CometWallTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		298C6B7CB88AB43E953C6614 /* CometWall */ = {
 			isa = PBXNativeTarget;
 			buildConfigurationList = 2DB3A6F2B90396E704395EFE /* Build configuration list for PBXNativeTarget "CometWall" */;
@@ -101,6 +153,7 @@
 			projectRoot = "";
 			targets = (
 				298C6B7CB88AB43E953C6614 /* CometWall */,
+				0A06598B7C95E9FAB610EC10 /* CometWallTests */,
 			);
 		};
 /* End PBXProject section */
@@ -117,6 +170,17 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		36C78DAACAEE84DDFA719322 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CDB18A98D38D669F9C4ADC0D /* KeyMap.swift in Sources */,
+				ACE2CBC904563BC7EA74CDCE /* KeyMapTests.swift in Sources */,
+				F8D16D12051D0C1A6184DDA3 /* Typist.swift in Sources */,
+				66E0CEB7FA0EB87601660BB9 /* TypistTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		D5C36B9825A159749AC8D497 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -124,7 +188,10 @@
 				BBFEC083D9866DA53F82E028 /* AutoLogin.swift in Sources */,
 				81D09F42D3D0B1F2B94E251A /* CometWallApp.swift in Sources */,
 				1801BA3FCDD944EBC272C47F /* Credentials.swift in Sources */,
+				AB249C8820759417786FA172 /* KeyMap.swift in Sources */,
+				2729F09D656B180582C3BFA4 /* PaneWebView.swift in Sources */,
 				E84849485FCCDA8561972A2F /* Panes.swift in Sources */,
+				554790915ECFA746592C1ABD /* Typist.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -216,6 +283,42 @@
 				SWIFT_VERSION = 5.0;
 			};
 			name = Release;
+		};
+		A3CDCFC2CD1811CC70E6F3BC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.timbarsness.cometwall.tests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		DF780BD1526409ED1329DDCB /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@loader_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.timbarsness.cometwall.tests;
+				SDKROOT = macosx;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
 		};
 		DF900EFD16B4E2194B61CBFD /* Release */ = {
 			isa = XCBuildConfiguration;
@@ -313,6 +416,15 @@
 			buildConfigurations = (
 				75539EB6DAD647E1B355D095 /* Debug */,
 				DF900EFD16B4E2194B61CBFD /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		FFCFA71BECC5D025BB5DC46D /* Build configuration list for PBXNativeTarget "CometWallTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DF780BD1526409ED1329DDCB /* Debug */,
+				A3CDCFC2CD1811CC70E6F3BC /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
