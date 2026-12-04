@@ -8,6 +8,8 @@
 
 /* Begin PBXBuildFile section */
 		1801BA3FCDD944EBC272C47F /* Credentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7888A58FFF749D6D8BBA0083 /* Credentials.swift */; };
+		554790915ECFA746592C1ABD /* Typist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68F7C8E2E8E80779FB0A0741 /* Typist.swift */; };
+		66E0CEB7FA0EB87601660BB9 /* TypistTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DF82E9439A4BA25F2866184 /* TypistTests.swift */; };
 		81D09F42D3D0B1F2B94E251A /* CometWallApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC698D1C6BCBD8E2020D344F /* CometWallApp.swift */; };
 		894C35AD2D8C59A3DA87E665 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 99E12BA15F4DFE158B08BEC2 /* Assets.xcassets */; };
 		AB249C8820759417786FA172 /* KeyMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF2CF6B0B70BB05FF62E543D /* KeyMap.swift */; };
@@ -15,11 +17,14 @@
 		BBFEC083D9866DA53F82E028 /* AutoLogin.swift in Sources */ = {isa = PBXBuildFile; fileRef = E246CD74425FEB556B547A57 /* AutoLogin.swift */; };
 		CDB18A98D38D669F9C4ADC0D /* KeyMap.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF2CF6B0B70BB05FF62E543D /* KeyMap.swift */; };
 		E84849485FCCDA8561972A2F /* Panes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F3627FAA176EBD0CF683CC6 /* Panes.swift */; };
+		F8D16D12051D0C1A6184DDA3 /* Typist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68F7C8E2E8E80779FB0A0741 /* Typist.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		12BF3FCE41B65088851DF2D0 /* KeyMapTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyMapTests.swift; sourceTree = "<group>"; };
 		4F3627FAA176EBD0CF683CC6 /* Panes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Panes.swift; sourceTree = "<group>"; };
+		5DF82E9439A4BA25F2866184 /* TypistTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TypistTests.swift; sourceTree = "<group>"; };
+		68F7C8E2E8E80779FB0A0741 /* Typist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Typist.swift; sourceTree = "<group>"; };
 		7888A58FFF749D6D8BBA0083 /* Credentials.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Credentials.swift; sourceTree = "<group>"; };
 		833A84A94EBDF5E62D594C3D /* CometWallTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CometWallTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		98E5EC02BF9FEF9B21FC05E8 /* CometWall.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CometWall.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -44,6 +49,7 @@
 			isa = PBXGroup;
 			children = (
 				FF2CF6B0B70BB05FF62E543D /* KeyMap.swift */,
+				68F7C8E2E8E80779FB0A0741 /* Typist.swift */,
 			);
 			path = Typing;
 			sourceTree = "<group>";
@@ -52,6 +58,7 @@
 			isa = PBXGroup;
 			children = (
 				12BF3FCE41B65088851DF2D0 /* KeyMapTests.swift */,
+				5DF82E9439A4BA25F2866184 /* TypistTests.swift */,
 			);
 			path = CometWallTests;
 			sourceTree = "<group>";
@@ -166,6 +173,8 @@
 			files = (
 				CDB18A98D38D669F9C4ADC0D /* KeyMap.swift in Sources */,
 				ACE2CBC904563BC7EA74CDCE /* KeyMapTests.swift in Sources */,
+				F8D16D12051D0C1A6184DDA3 /* Typist.swift in Sources */,
+				66E0CEB7FA0EB87601660BB9 /* TypistTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -178,6 +187,7 @@
 				1801BA3FCDD944EBC272C47F /* Credentials.swift in Sources */,
 				AB249C8820759417786FA172 /* KeyMap.swift in Sources */,
 				E84849485FCCDA8561972A2F /* Panes.swift in Sources */,
+				554790915ECFA746592C1ABD /* Typist.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
