@@ -31,6 +31,8 @@ final class PaneStore: ObservableObject {
     /// Panes where auto-login gave up after repeated failures, until retried.
     @Published private(set) var loginFailed: Set<String> = []
     let credentials = Credentials()
+    /// Types the clipboard into a pane on ⌘V; one run at a time across all panes.
+    let typist = Typist(modifiersHeld: TypeClipboard.modifiersHeld)
     private var loginAttempts: [String: [Date]] = [:]
     private lazy var loginHandler = WeakMessageHandler(self)
     private var views: [String: WKWebView] = [:]
@@ -87,7 +89,9 @@ final class PaneStore: ObservableObject {
         config.applicationNameForUserAgent = "Version/18.0 Safari/605.1.15"
         config.userContentController.addUserScript(AutoLogin.watcher)
         config.userContentController.add(loginHandler, contentWorld: AutoLogin.world, name: AutoLogin.handlerName)
-        let v = WKWebView(frame: .zero, configuration: config)
+        let v = PaneWebView(frame: .zero, configuration: config)
+        v.paneName = pane.name
+        v.typist = typist
         v.uiDelegate = uiDelegate
         v.navigationDelegate = navDelegate
         v.allowsBackForwardNavigationGestures = true

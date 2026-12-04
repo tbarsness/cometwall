@@ -8,6 +8,7 @@
 
 /* Begin PBXBuildFile section */
 		1801BA3FCDD944EBC272C47F /* Credentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7888A58FFF749D6D8BBA0083 /* Credentials.swift */; };
+		2729F09D656B180582C3BFA4 /* PaneWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D97DB219A1CDCAF551CEFEFE /* PaneWebView.swift */; };
 		554790915ECFA746592C1ABD /* Typist.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68F7C8E2E8E80779FB0A0741 /* Typist.swift */; };
 		66E0CEB7FA0EB87601660BB9 /* TypistTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DF82E9439A4BA25F2866184 /* TypistTests.swift */; };
 		81D09F42D3D0B1F2B94E251A /* CometWallApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AC698D1C6BCBD8E2020D344F /* CometWallApp.swift */; };
@@ -30,6 +31,7 @@
 		98E5EC02BF9FEF9B21FC05E8 /* CometWall.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = CometWall.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		99E12BA15F4DFE158B08BEC2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		AC698D1C6BCBD8E2020D344F /* CometWallApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CometWallApp.swift; sourceTree = "<group>"; };
+		D97DB219A1CDCAF551CEFEFE /* PaneWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaneWebView.swift; sourceTree = "<group>"; };
 		E246CD74425FEB556B547A57 /* AutoLogin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AutoLogin.swift; sourceTree = "<group>"; };
 		E69467EE57124F7EA5FA83D5 /* CometWall.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = CometWall.entitlements; sourceTree = "<group>"; };
 		FF2CF6B0B70BB05FF62E543D /* KeyMap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyMap.swift; sourceTree = "<group>"; };
@@ -72,6 +74,7 @@
 				AC698D1C6BCBD8E2020D344F /* CometWallApp.swift */,
 				7888A58FFF749D6D8BBA0083 /* Credentials.swift */,
 				4F3627FAA176EBD0CF683CC6 /* Panes.swift */,
+				D97DB219A1CDCAF551CEFEFE /* PaneWebView.swift */,
 				3FF9E53FFC2E724AAE0250FF /* Typing */,
 			);
 			path = CometWall;
@@ -186,6 +189,7 @@
 				81D09F42D3D0B1F2B94E251A /* CometWallApp.swift in Sources */,
 				1801BA3FCDD944EBC272C47F /* Credentials.swift in Sources */,
 				AB249C8820759417786FA172 /* KeyMap.swift in Sources */,
+				2729F09D656B180582C3BFA4 /* PaneWebView.swift in Sources */,
 				E84849485FCCDA8561972A2F /* Panes.swift in Sources */,
 				554790915ECFA746592C1ABD /* Typist.swift in Sources */,
 			);

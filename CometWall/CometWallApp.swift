@@ -7,6 +7,7 @@ enum Layout: String { case wall, sidebar }
 struct CometWallApp: App {
     @StateObject private var store = PaneStore()
     @AppStorage("layout") private var layout: Layout = .wall
+    @AppStorage(TypeClipboard.defaultsKey) private var typeClipboard = true
 
     var body: some Scene {
         WindowGroup {
@@ -24,6 +25,8 @@ struct CometWallApp: App {
                 Button("Reload Pane List") { store.reload() }
                     .keyboardShortcut("r", modifiers: [.command, .shift])
                 Button("Unlock Saved Logins") { store.unlockSavedLogins() }
+                Divider()
+                Toggle("Type Clipboard on ⌘V", isOn: $typeClipboard)
             }
         }
     }
