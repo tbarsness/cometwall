@@ -32,7 +32,6 @@ final class PaneStore: ObservableObject {
     /// Panes where auto-login gave up after repeated failures, until retried.
     @Published private(set) var loginFailed: Set<String> = []
     let credentials = Credentials()
-    /// Types the clipboard into a pane on ⌘V; one run at a time across all panes.
     let typist = Typist(modifiersHeld: TypeClipboard.modifiersHeld)
     private var loginAttempts: [String: [Date]] = [:]
     private lazy var loginHandler = WeakMessageHandler(self)

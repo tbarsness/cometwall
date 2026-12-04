@@ -5,13 +5,14 @@ import os
 let typingLog = Logger(subsystem: "com.timbarsness.cometwall", category: "typing")
 
 enum TypeClipboard {
-    /// UserDefaults key for the "Type Clipboard on ⌘V" menu toggle.
     static let defaultsKey = "typeClipboardOnPaste"
-    static var isOn: Bool { UserDefaults.standard.object(forKey: defaultsKey) as? Bool ?? true }
+    static let defaultValue = true
+    static var isOn: Bool { UserDefaults.standard.object(forKey: defaultsKey) as? Bool ?? defaultValue }
 
-    /// True while ⌘, ⌥, ⌃ or ⇧ is physically held.
+    static let shortcutModifiers: NSEvent.ModifierFlags = [.command, .shift, .option, .control]
+
     static func modifiersHeld() -> Bool {
-        !NSEvent.modifierFlags.intersection([.command, .option, .control, .shift]).isEmpty
+        !NSEvent.modifierFlags.intersection(shortcutModifiers).isEmpty
     }
 }
 
@@ -56,7 +57,7 @@ final class PaneWebView: WKWebView {
 
     private func isPasteShortcut(_ event: NSEvent) -> Bool {
         event.type == .keyDown
-            && event.modifierFlags.intersection([.command, .shift, .option, .control]) == .command
+            && event.modifierFlags.intersection(TypeClipboard.shortcutModifiers) == .command
             && event.charactersIgnoringModifiers == "v"
     }
 

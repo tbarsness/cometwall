@@ -21,9 +21,8 @@ enum KeyMap {
         var strokes: [KeyStroke] = []
         var skipped = 0
         // Unicode scalars, not Characters: Swift treats "\r\n" as one Character.
-        var scalars = normalized(text).unicodeScalars.makeIterator()
         var pendingCR = false
-        while let scalar = scalars.next() {
+        for scalar in normalized(text).unicodeScalars {
             if scalar == "\n" && pendingCR { pendingCR = false; continue }
             pendingCR = scalar == "\r"
             if scalar == "\n" || scalar == "\r" {
@@ -57,8 +56,7 @@ enum KeyMap {
     }
 
     private static let keys: [Character: KeyStroke] = {
-        // (unshifted, shifted, key code) for every key that types a character.
-        let layout: [(Character, Character, UInt16)] = [
+        let layout: [(plain: Character, shifted: Character, code: UInt16)] = [
             ("a", "A", 0), ("s", "S", 1), ("d", "D", 2), ("f", "F", 3), ("h", "H", 4), ("g", "G", 5),
             ("z", "Z", 6), ("x", "X", 7), ("c", "C", 8), ("v", "V", 9), ("b", "B", 11), ("q", "Q", 12),
             ("w", "W", 13), ("e", "E", 14), ("r", "R", 15), ("y", "Y", 16), ("t", "T", 17),

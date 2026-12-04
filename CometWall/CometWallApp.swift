@@ -7,7 +7,7 @@ enum Layout: String { case wall, sidebar }
 struct CometWallApp: App {
     @StateObject private var store = PaneStore()
     @AppStorage("layout") private var layout: Layout = .wall
-    @AppStorage(TypeClipboard.defaultsKey) private var typeClipboard = true
+    @AppStorage(TypeClipboard.defaultsKey) private var typeClipboard = TypeClipboard.defaultValue
 
     var body: some Scene {
         WindowGroup {
@@ -193,7 +193,6 @@ struct Tile: View {
     }
 }
 
-/// Typing progress for the pane being typed into, then the outcome for a few seconds.
 struct TypingBanner: View {
     @ObservedObject var typist: Typist
     let pane: String
